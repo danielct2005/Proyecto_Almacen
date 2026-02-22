@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="740.0" prefWidth="1129.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ceballos.proyectoalmacen.HelloController">
+   <children>
+      <TabPane layoutY="1.0" prefHeight="725.0" prefWidth="1129.0" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+          <Tab text="CAJA">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="661.0" prefWidth="1129.0">
+                     <children>
+                        <Button fx:id="btnPagar" alignment="CENTER" layoutX="840.0" layoutY="647.0" mnemonicParsing="false" onAction="#finalizarVenta" prefHeight="39.0" prefWidth="185.0" text="FINALIZAR VENTA">
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </Button>
+                        <TextField fx:id="txtCodigoBarras" alignment="CENTER" layoutX="14.0" layoutY="14.0" onAction="#procesarPago" prefHeight="10.0" prefWidth="165.0" promptText="Ingrese el código de barras" />
+                        <Label fx:id="lblTotal" layoutX="840.0" layoutY="586.0" prefHeight="38.0" prefWidth="185.0" text="\$ 0">
+                           <font>
+                              <Font name="System Bold" size="36.0" />
+                           </font>
+                        </Label>
+                        <TableView fx:id="tablaProductos" layoutX="266.0" layoutY="143.0" prefHeight="414.0" prefWidth="596.0">
+                          <columns>
+                            <TableColumn fx:id="colNombre" prefWidth="75.0" text="Producto" />
+                            <TableColumn fx:id="colPrecio" prefWidth="75.0" text="Precio" />
+                              <TableColumn fx:id="colCantidad" prefWidth="75.0" text="Cantidad" />
+                              <TableColumn fx:id="colSubtotal" prefWidth="75.0" text="Subtotal" />
+                          </columns>
+                        </TableView>
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+          <Tab text="INVENTARIO">
+            <content>
+              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <TextField fx:id="txtNuevoCodigo" alignment="CENTER" layoutX="447.0" layoutY="146.0" prefHeight="25.0" prefWidth="184.0" promptText="Codigo barra nuevo producto" />
+                        <TextField fx:id="txtNuevoNombre" alignment="CENTER" layoutX="448.0" layoutY="196.0" prefHeight="25.0" prefWidth="183.0" promptText="Nombre del producto" />
+                        <TextField fx:id="txtNuevoPrecio" alignment="CENTER" layoutX="447.0" layoutY="246.0" prefHeight="25.0" prefWidth="185.0" promptText="Precio (ej: 1500)" />
+                        <Button alignment="CENTER" layoutX="446.0" layoutY="295.0" mnemonicParsing="false" onAction="#guardarNuevoProducto" prefHeight="39.0" prefWidth="187.0" text="GUARDAR PRODUCTO" />
+                     </children>
+                  </AnchorPane>
+            </content>
+          </Tab>
+        </tabs>
+      </TabPane>
+   </children>
+</AnchorPane>
